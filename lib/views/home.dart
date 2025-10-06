@@ -61,7 +61,7 @@ class _HomePageState extends State<HomePage> {
       builder: (context) => StatefulBuilder(
         builder: (BuildContext context, setStateDialog) {
           return AlertDialog(
-            title: const Text("Editar tarea"),
+            title: const Text("Editar trabajo"),
             content: Column(
               children: [
                 TextField(controller: _dialogController, autofocus: true),
@@ -122,15 +122,22 @@ class _HomePageState extends State<HomePage> {
     final int pendingTasks = _tasks.where((t) => !t.done).length;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Mis Tareas ($pendingTasks pendientes)"),
-        centerTitle: true,
-      ),
+     appBar: AppBar(
+  title: Text(
+    "Mis trabajos ($pendingTasks pendientes)",
+    style: TextStyle(
+      color: Colors.white, 
+      fontWeight: FontWeight.bold, 
+    ),
+  ),
+  centerTitle: true,
+  backgroundColor: Colors.blue, 
+),
       body: Column(
         children: [
           Expanded(
             child: _tasks.isEmpty
-                ? const Center(child: Text("No hay tareas agregadas !"))
+                ? const Center(child: Text("No hay trabajos añadidos"))
                 : ListView.builder(
                     itemCount: _tasks.length,
                     itemBuilder: (context, index) {
